@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORB MAX — Sartex 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--bg3:#141414;--bg4:#1a1a1a;
+  --border:#222;--border2:#2e2e2e;
+  --text:#eaeaea;--text2:#888;--text3:#444;
+  --gold:#d4a843;--green:#2ecc71;--red:#e74c3c;
+  --orange:#e67e22;--blue:#3498db;--teal:#1abc9c;--purple:#9b59b6;
+  --sidebar:240px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;font-size:14px;line-height:1.6;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.topbar{height:52px;flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:0;position:relative;z-index:50;}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),var(--teal),var(--blue),transparent);}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:.08em;color:var(--gold);margin-right:32px;white-space:nowrap;}
+.logo em{color:var(--text2);font-style:normal;font-weight:300;font-size:14px;}
+.topnav{display:flex;align-items:center;gap:2px;flex:1;}
+.tn{padding:0 18px;height:52px;display:flex;align-items:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;}
+.tn:hover{color:var(--text);background:var(--bg3);}
+.tn.on{color:var(--gold);border-bottom-color:var(--gold);}
+.topbar-right{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--text3);}
+.body{display:flex;flex:1;overflow:hidden;}
+.main{flex:1;overflow-y:auto;padding:28px 32px 48px;}
+.pane{display:none;}
+.pane.on{display:block;animation:fi .18s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin:32px 0 14px;display:flex;align-items:center;gap:10px;}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
+.sec:first-child{margin-top:0;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px;}
+.card.go{border-color:rgba(212,168,67,.3);}
+.card.gr{border-color:rgba(46,204,113,.25);}
+.card.rd{border-color:rgba(231,76,60,.25);}
+.card.tl{border-color:rgba(26,188,156,.25);}
+.card.bl{border-color:rgba(52,152,219,.25);}
+.card.or{border-color:rgba(230,126,34,.25);}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.cl{border-left:3px solid;padding:11px 15px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:13px;line-height:1.6;}
+.cl-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px;}
+.cl.go{border-color:var(--gold);background:rgba(212,168,67,.06);}
+.cl.gr{border-color:var(--green);background:rgba(46,204,113,.05);}
+.cl.rd{border-color:var(--red);background:rgba(231,76,60,.05);}
+.cl.or{border-color:var(--orange);background:rgba(230,126,34,.07);}
+.cl.bl{border-color:var(--blue);background:rgba(52,152,219,.07);}
+.cl.tl{border-color:var(--teal);background:rgba(26,188,156,.07);}
+.cl.pu{border-color:var(--purple);background:rgba(155,89,182,.07);}
+.kpi{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.kl{font-size:9px;font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);margin-bottom:5px;}
+.kv{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;line-height:1;}
+.ks{font-size:11px;color:var(--text2);margin-top:3px;}
+.cgo{color:var(--gold)}.cgr{color:var(--green)}.crd{color:var(--red)}.cbl{color:var(--blue)}.ctl{color:var(--teal)}.cor{color:var(--orange)}.csi{color:#a0b4c8}
+.tw{overflow-x:auto;margin-bottom:12px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--bg4);}
+.rg td{background:rgba(46,204,113,.04);}
+.rw td{background:rgba(230,126,34,.06);}
+.rr td{background:rgba(231,76,60,.05);}
+.ro td{background:rgba(212,168,67,.05);}
+.whi{color:var(--green);font-weight:500;}
+.wmi{color:var(--orange);font-weight:500;}
+.wlo{color:var(--red);font-weight:500;}
+.b{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;}
+.bg{background:rgba(46,204,113,.15);color:var(--green);}
+.br{background:rgba(231,76,60,.15);color:var(--red);}
+.bo{background:rgba(230,126,34,.15);color:var(--orange);}
+.bgold{background:rgba(212,168,67,.15);color:var(--gold);}
+.bb{background:rgba(52,152,219,.15);color:var(--blue);}
+.bt{background:rgba(26,188,156,.15);color:var(--teal);}
+.bgg{background:var(--bg4);color:var(--text2);}
+.hero{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:24px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal),var(--blue),transparent);}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.hero-title span{color:var(--gold);}
+.hero-v{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--text3);margin-bottom:10px;}
+.hero-goal{border-left:2px solid var(--gold);padding-left:12px;font-size:13px;color:var(--text2);font-style:italic;}
+.zbox{border-radius:10px;padding:16px;margin-bottom:10px;}
+.zbox.z1{background:rgba(231,76,60,.05);border:1px solid rgba(231,76,60,.2);}
+.zbox.z2{background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.25);}
+.zbox.z3{background:rgba(26,188,156,.06);border:1px solid rgba(26,188,156,.2);}
+.zbox.z4{background:rgba(52,152,219,.05);border:1px solid rgba(52,152,219,.15);}
+.ztitle{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;letter-spacing:.05em;margin-bottom:3px;}
+.ztime{font-family:'Space Mono',monospace;font-size:10px;color:var(--text2);margin-bottom:8px;}
+.zpills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.pill{padding:3px 10px;border-radius:14px;font-size:10px;font-family:'Space Mono',monospace;font-weight:700;}
+.pt{background:rgba(26,188,156,.15);color:var(--teal);border:1px solid rgba(26,188,156,.2);}
+.pb{background:rgba(52,152,219,.15);color:var(--blue);border:1px solid rgba(52,152,219,.2);}
+.pr{background:rgba(231,76,60,.15);color:var(--red);border:1px solid rgba(231,76,60,.2);}
+.pgo{background:rgba(212,168,67,.15);color:var(--gold);border:1px solid rgba(212,168,67,.2);}
+.pg{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.2);}
+.por{background:rgba(230,126,34,.15);color:var(--orange);border:1px solid rgba(230,126,34,.2);}
+.ee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.ee{border-radius:8px;padding:10px 12px;}
+.ee.take{background:rgba(46,204,113,.05);border:1px solid rgba(46,204,113,.2);}
+.ee.stop{background:rgba(231,76,60,.05);border:1px solid rgba(231,76,60,.18);}
+.ee.meh{background:rgba(230,126,34,.05);border:1px solid rgba(230,126,34,.18);}
+.ee-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.ee-setup{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;}
+.ee-wr{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;}
+.ee-sub{font-size:11px;color:var(--text2);line-height:1.5;}
+.day-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px;}
+.dcard{border-radius:10px;padding:14px;position:relative;overflow:hidden;}
+.dcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.dcard.best::before{background:var(--gold);}
+.dcard.good::before{background:var(--green);}
+.dcard.mid::before{background:var(--orange);}
+.dcard.weak::before{background:var(--red);}
+.dcard.best{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.2);}
+.dcard.good{background:rgba(46,204,113,.05);border:1px solid rgba(46,204,113,.18);}
+.dcard.mid{background:rgba(230,126,34,.06);border:1px solid rgba(230,126,34,.2);}
+.dcard.weak{background:rgba(231,76,60,.05);border:1px solid rgba(231,76,60,.18);}
+.dname{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:.04em;margin-bottom:6px;}
+.dstat{font-size:11px;color:var(--text2);margin-bottom:8px;line-height:1.8;}
+.drule{font-size:11px;line-height:1.7;color:var(--text);}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.mcard{border-radius:8px;padding:12px;text-align:center;}
+.mcard.str{background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.2);}
+.mcard.mid{background:rgba(230,126,34,.06);border:1px solid rgba(230,126,34,.2);}
+.mcard.wk{background:rgba(231,76,60,.05);border:1px solid rgba(231,76,60,.2);}
+.mname{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;}
+.mwr{font-size:12px;margin-top:3px;font-weight:500;}
+.mq{font-size:9px;color:var(--text2);margin-top:2px;font-family:'Space Mono',monospace;}
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}
+.wband{border-radius:8px;padding:12px;text-align:center;}
+.wband.w1{background:rgba(46,204,113,.07);border:1px solid rgba(46,204,113,.2);}
+.wband.w2{background:rgba(46,204,113,.05);border:1px solid rgba(46,204,113,.15);}
+.wband.w3{background:rgba(230,126,34,.06);border:1px solid rgba(230,126,34,.2);}
+.wband.w4{background:rgba(231,76,60,.05);border:1px solid rgba(231,76,60,.18);}
+.wband.we{background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.25);}
+.wnum{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--text3);margin-bottom:4px;}
+.wdesc{font-size:12px;font-weight:500;margin-bottom:3px;}
+.wsub{font-size:10px;color:var(--text2);margin-bottom:6px;line-height:1.5;}
+.wrisk{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;}
+.srow{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;gap:10px;margin-bottom:8px;}
+.srow.sa{border-color:rgba(46,204,113,.3);background:rgba(46,204,113,.03);}
+.srow.sb{border-color:rgba(52,152,219,.25);}
+.srow.sc{border-color:rgba(231,76,60,.25);background:rgba(231,76,60,.03);}
+.srow.sbm{border-color:rgba(230,126,34,.25);background:rgba(230,126,34,.03);}
+.sicon{font-size:22px;min-width:28px;margin-top:2px;}
+.sbody{flex:1;}
+.sname{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.03em;margin-bottom:4px;}
+.sstats{display:flex;gap:16px;font-size:10px;color:var(--text2);margin-bottom:6px;flex-wrap:wrap;}
+.srule{font-size:12px;color:var(--text2);line-height:1.7;}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.cmpcard{border-radius:8px;padding:14px;text-align:center;}
+.cmpcard.y25{background:rgba(52,152,219,.07);border:1px solid rgba(52,152,219,.2);}
+.cmpcard.y26{background:rgba(26,188,156,.07);border:1px solid rgba(26,188,156,.2);}
+.cmpyr{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.06em;margin-bottom:6px;}
+.cmpv{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;}
+.opt{background:linear-gradient(90deg,rgba(212,168,67,.1),rgba(26,188,156,.06));border:1px solid rgba(212,168,67,.25);border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.opt-icon{font-size:20px;}
+.opt-text{flex:1;font-size:13px;}
+.opt-wr{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--gold);}
+.rule{border-left:2px solid;padding:8px 12px;border-radius:0 6px 6px 0;margin-bottom:8px;font-size:12px;line-height:1.6;}
+.rt{font-weight:500;font-size:13px;margin-bottom:2px;}
+.rule.gr{border-color:var(--green);background:rgba(46,204,113,.04);}
+.rule.rd{border-color:var(--red);background:rgba(231,76,60,.04);}
+.rule.or{border-color:var(--orange);background:rgba(230,126,34,.05);}
+.rule.tl{border-color:var(--teal);background:rgba(26,188,156,.05);}
+.cl-section{margin-bottom:24px;}
+.clhdr{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;margin-bottom:10px;}
+.clhdr.go{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.2);}
+.clhdr.rd{background:rgba(231,76,60,.07);border:1px solid rgba(231,76,60,.2);}
+.cltitle{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:.05em;flex:1;}
+.sbar{height:4px;background:var(--bg4);border-radius:2px;margin:8px 0;overflow:hidden;}
+.sfill{height:100%;border-radius:2px;transition:width .3s,background .3s;}
+.clist{list-style:none;}
+.ci{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;border-radius:5px;transition:background .1s;}
+.ci:last-child{border-bottom:none;}
+.ci:hover{background:var(--bg4);padding-left:4px;}
+.chk{width:20px;height:20px;min-width:20px;border:1.5px solid var(--border2);border-radius:5px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;}
+.chk.on{background:rgba(46,204,113,.2);border-color:var(--green);color:var(--green);}
+.ctx{font-size:13px;line-height:1.5;flex:1;}
+.csub{font-size:11px;color:var(--text2);margin-top:2px;}
+.cres{padding:10px 14px;border-radius:6px;font-size:13px;margin-top:10px;display:none;}
+.cres.ok{background:rgba(46,204,113,.1);color:var(--green);border:1px solid rgba(46,204,113,.2);}
+.cres.warn{background:rgba(230,126,34,.1);color:var(--orange);border:1px solid rgba(230,126,34,.2);}
+.cres.err{background:rgba(231,76,60,.1);color:var(--red);border:1px solid rgba(231,76,60,.2);}
+.rbtn{font-size:11px;padding:4px 12px;border:1px solid var(--border2);border-radius:6px;background:none;color:var(--text2);cursor:pointer;transition:all .15s;}
+.rbtn:hover{background:var(--bg4);color:var(--text);}
+.ntchk{border-color:var(--red)!important;}
+.nttxt{color:var(--red)!important;}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.cinp{width:100%;height:40px;background:var(--bg4);border:1px solid var(--border2);border-radius:7px;padding:0 12px;font-size:13px;color:var(--text);font-family:'Barlow',sans-serif;transition:border-color .15s;}
+.cinp:focus{outline:none;border-color:var(--gold);}
+.clbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:5px;font-family:'Space Mono',monospace;}
+.cf{margin-bottom:12px;}
+.orow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.orow:last-child{border-bottom:none;font-weight:500;}
+.oval{font-family:'Space Mono',monospace;font-size:13px;color:var(--gold);}
+@media(max-width:900px){.g2,.g3,.g4,.calc-grid,.cmp2,.day-grid,.mgrid,.week-grid,.ee-grid{grid-template-columns:1fr 1fr;}.hero-title{font-size:26px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">ORB<em>MAX</em></div>
+  <nav class="topnav">
+    <button class="tn on" onclick="goPane('summary',this)">📊 Сводка</button>
+    <button class="tn" onclick="goPane('zones',this)">⏰ Зоны</button>
+    <button class="tn" onclick="goPane('calendar',this)">📅 Дни / Месяц</button>
+    <button class="tn" onclick="goPane('setups',this)">📈 Сетапы</button>
+    <button class="tn" onclick="goPane('check',this)">✅ Чек-лист</button>
+    <button class="tn" onclick="goPane('calc',this)">🧮 Калькулятор</button>
+  </nav>
+  <div class="topbar-right">XAUUSD · 2025–2026 · 315 СДЕЛОК</div>
+</div>
+
+<div class="body">
+<div class="main">
+
+<!-- ═══ СВОДКА ═══ -->
+<div class="pane on" id="pane-summary">
+  <div class="hero">
+    <div class="hero-title">ORB <span>Максимум</span> — Оптимизированная ТС</div>
+    <div class="hero-v">XAUUSD · ORB (UTC−4) · 2025 (225 сделок) + 2026 ЯНВ–АПР (90 сделок) = 315 сделок</div>
+    <div class="hero-goal">📌 Сократить импульсивные сделки. Качество &gt; Количество. Два журнала бектестов проанализированы: оптимальные зоны, дни, периоды месяца, классификация сетапов и триггеров. Цель — 70–75% WR через A+ фильтрацию.</div>
+  </div>
+
+  <div class="g2" style="margin-bottom:12px;">
+    <div class="cmp2">
+      <div class="cmpcard y25"><div class="cmpyr">2025 · 225 СДЕЛОК</div><div class="cmpv cbl">67.11%</div><div style="font-size:11px;color:var(--text2);margin-top:4px;">+219.95R · TP 1:2 → +204R · Max DD 4R</div></div>
+      <div class="cmpcard y26"><div class="cmpyr">2026 ЯНВ–АПР · 90 СДЕЛОК</div><div class="cmpv ctl">68.89%</div><div style="font-size:11px;color:var(--text2);margin-top:4px;">+98R · TP 1:2 → +96R · Max DD 2R</div></div>
+    </div>
+    <div class="cl gr"><div class="cl-t">✅ База устойчиво прибыльна</div>По 315 сделкам двух лет суммарный WR <strong>67.62%</strong> (213 тейков / 102 стопа), итог <strong>+317.95R</strong>, фактическая просадка всего 4R. 2026 Янв–Апр держит тот же уровень WR при меньшей просадке (2R). Система работает лучше при дисциплине.</div>
+  </div>
+
+  <div class="sec">Ключевые метрики по 315 сделкам</div>
+  <div class="g4" style="margin-bottom:12px;">
+    <div class="kpi"><div class="kl">Оптимальный TP</div><div class="kv cgo">1:2</div><div class="ks">+204R (2025) / +96R (2026)</div></div>
+    <div class="kpi"><div class="kl">Zone 2 WR общий</div><div class="kv cgr">72.6%</div><div class="ks">70.53% (2025) · 77.5% (2026)</div></div>
+    <div class="kpi"><div class="kl">Лучший сетап</div><div class="kv cgr">79.3%</div><div class="ks">OF entry · 46/12 · +79.6R</div></div>
+    <div class="kpi"><div class="kl">Max DrawDown</div><div class="kv ctl">4R</div><div class="ks">факт · TP 1:2 = 3R (2025)</div></div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="sec">Главные выводы для стратегии</div>
+      <div class="opt"><div class="opt-icon">🏆</div><div class="opt-text"><strong>Zone 2</strong> — главное торговое окно. 135 сделок, 98/37, +158.6R по двум годам</div><div class="opt-wr">73%</div></div>
+      <div class="opt"><div class="opt-icon">⚠️</div><div class="opt-text"><strong>Zone 1</strong> — главный источник стопов: 126 сделок, 56 стопов. Только Fake revers / OF entry</div><div class="opt-wr">55%</div></div>
+      <div class="opt"><div class="opt-icon">📅</div><div class="opt-text"><strong>Q4 критически слабый:</strong> Дек 2025 = 47.06%, Ноя 56.25%. Обязателен особый режим</div><div class="opt-wr">54%</div></div>
+      <div class="opt"><div class="opt-icon">📈</div><div class="opt-text"><strong>Test VWAP STD вырос</strong> с 66.95% (2025) до 76.09% (2026). Сильный приоритетный триггер</div><div class="opt-wr">+9%</div></div>
+      <div class="opt"><div class="opt-icon">📉</div><div class="opt-text"><strong>Long над VWAP — слабое звено</strong> оба года (60.18% / 56.41%). Шорт под VWAP = 73–82%</div><div class="opt-wr">58%</div></div>
+      <div class="opt"><div class="opt-icon">🚫</div><div class="opt-text"><strong>High IB test</strong> — худший сетап оба года (44.4% / 43.8%). В Zone 1 — абсолютный запрет</div><div class="opt-wr">44%</div></div>
+    </div>
+    <div>
+      <div class="sec">TP — выбор оптимального</div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Static TP</th><th>2025 R</th><th>2026 R</th><th>Max DD</th><th>Вывод</th></tr></thead>
+          <tbody>
+            <tr><td>1:1</td><td>+121</td><td>+60</td><td>2–4R</td><td><span class="bgg">слабо</span></td></tr>
+            <tr><td>1:1.5</td><td>+170</td><td>+82.5</td><td>2–3.5R</td><td><span class="bb">мягкий старт</span></td></tr>
+            <tr class="ro"><td><strong>1:2</strong></td><td class="whi"><strong>+204</strong></td><td class="whi"><strong>+96</strong></td><td><strong>2–3R</strong></td><td><span class="bg">🏆 ОПТИМУМ</span></td></tr>
+            <tr class="rw"><td>1:2.5</td><td class="wmi">+135.5</td><td class="wmi">+53.5</td><td>6.5–7R</td><td><span class="bo">только A+</span></td></tr>
+            <tr class="rr"><td>1:3+</td><td class="wlo">+83</td><td class="wlo">+46</td><td>7–36R</td><td><span class="br">не использовать</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec">Главные источники стопов</div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Комбинация</th><th>Trades</th><th>WR</th><th>Стопов</th><th>Действие</th></tr></thead>
+          <tbody>
+            <tr class="rr"><td><strong>High test × Zone 1</strong></td><td>33</td><td class="wlo">39.4%</td><td>20</td><td><span class="br">ЗАПРЕТ</span></td></tr>
+            <tr class="rr"><td><strong>OTD × Zone 1 (без триггера)</strong></td><td>63</td><td class="wlo">49.21%</td><td>32</td><td><span class="br">ЗАПРЕТ</span></td></tr>
+            <tr class="rr"><td>Чел. ошибки (Early enter и др.)</td><td>91</td><td class="wlo">31.9%</td><td>62</td><td><span class="br">устранить</span></td></tr>
+            <tr class="rw"><td>Mid test × Zone 1</td><td>29</td><td class="wmi">48.3%</td><td>15</td><td><span class="bo">только FVG+OF</span></td></tr>
+            <tr class="rw"><td>Long над VWAP · вдогонку</td><td>152</td><td class="wmi">59.2%</td><td>62</td><td><span class="bo">ждать ретеста</span></td></tr>
+            <tr class="rw"><td>Return test IB High</td><td>72</td><td class="wmi">56.9%</td><td>31</td><td><span class="bo">осторожно</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ЗОНЫ ═══ -->
+<div class="pane" id="pane-zones">
+  <div class="cl go"><div class="cl-t">Правило зон</div>ORB свеча формируется 09:30–09:35 UTC−4 (16:30–16:35 Kyiv). Это единственный источник High и Low. Вся работа — от этих уровней. Zone = временной слот входа после формирования.</div>
+
+  <div class="g2" style="margin-bottom:0;">
+    <div>
+      <div class="zbox z1">
+        <div class="ztitle" style="color:var(--red);">Zone 1 — Ранний вход <span class="br">ФИЛЬТР</span></div>
+        <div class="ztime">09:35–10:00 UTC−4 · Kyiv 16:35–17:00</div>
+        <div class="g2" style="margin-bottom:10px;">
+          <div class="kpi"><div class="kl">2025 WR</div><div class="kv wlo">56.82%</div><div class="ks">50/38 · 88 сделок · DD 6R</div></div>
+          <div class="kpi"><div class="kl">2026 WR</div><div class="kv wlo">52.63%</div><div class="ks">20/18 · 38 сделок</div></div>
+        </div>
+        <div class="zpills">
+          <div class="pill pg">Fake exit→revers ✅ 76%</div>
+          <div class="pill pg">OF entry ✅ 82%</div>
+          <div class="pill pr">High test ❌ 33–47%</div>
+          <div class="pill pr">OTD ❌ 49%</div>
+          <div class="pill pr">Mid test ❌ 44–50%</div>
+        </div>
+        <div style="font-size:12px;line-height:1.9;">
+          <div>⚠️ <strong>126 из 315 сделок (40%)</strong> — в Zone 1. Главный источник стопов всей системы (56 стопов).</div>
+          <div>✅ Fake revers Z1: <strong style="color:var(--green)">76.5%</strong> (13/4). OF entry Z1: <strong style="color:var(--green)">81.8%</strong> (9/2). Эти два — разрешены.</div>
+          <div>❌ High test Z1: <strong style="color:var(--red)">33–47%</strong>. OTD Z1: <strong style="color:var(--red)">49.21%</strong> (31/32). Оба — запрет.</div>
+          <div>📐 Риск: <strong>0.5–0.75%</strong>. Только модели ORR или OD.</div>
+        </div>
+      </div>
+
+      <div class="zbox z2">
+        <div class="ztitle" style="color:var(--green);">Zone 2 — Основное окно <span class="bg">ПРИОРИТЕТ #1</span></div>
+        <div class="ztime">10:00–11:00 UTC−4 · Kyiv 17:00–18:00</div>
+        <div class="g2" style="margin-bottom:10px;">
+          <div class="kpi"><div class="kl">2025 WR</div><div class="kv whi">70.53%</div><div class="ks">67/28 · 95 сделок · DD 4R</div></div>
+          <div class="kpi"><div class="kl">2026 WR</div><div class="kv whi">77.5%</div><div class="ks">31/9 · 40 сделок</div></div>
+        </div>
+        <div class="zpills">
+          <div class="pill pg">Все A-сетапы ✅</div>
+          <div class="pill pg">OF entry = 100% (2026, 9/0)</div>
+          <div class="pill pgo">B-сетапы с фильтром</div>
+          <div class="pill por">High test — осторожно</div>
+        </div>
+        <div style="font-size:12px;line-height:1.9;">
+          <div>🏆 <strong>OF entry × Zone 2 (2026): 9/0 = 100% WR.</strong> Главная рабочая связка.</div>
+          <div>🏆 Fake exit revers × Z2: <strong style="color:var(--green)">74%</strong> (2025), <strong style="color:var(--green)">70%</strong> (2026, 14/6).</div>
+          <div>⚠️ Revers+VWAP × Z2 (2025): 50% (4/4) — нужен чёткий VWAP контекст.</div>
+          <div>📐 Риск: <strong>1%</strong>. TP 1:2 стандарт. Все разрешённые сетапы.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="zbox z3">
+        <div class="ztitle" style="color:var(--teal);">Zone 3 — Тихий бонус</div>
+        <div class="ztime">11:00–12:00 UTC−4 · Kyiv 18:00–19:00</div>
+        <div class="g2" style="margin-bottom:10px;">
+          <div class="kpi"><div class="kl">2025 WR</div><div class="kv whi">75.86%</div><div class="ks">22/7 · 29 сделок</div></div>
+          <div class="kpi"><div class="kl">2026 WR</div><div class="kv whi">85.71%</div><div class="ks">6/1 · 7 сделок</div></div>
+        </div>
+        <div style="font-size:12px;line-height:1.9;">
+          <div>✅ Fake exit revers Z3 (2025): 10/2 = <strong style="color:var(--green)">83.33%</strong>. Лучший результат для этого сетапа.</div>
+          <div>✅ Back to IB Z3 (2026): 3/0 = 100%. Новая перспективная связка.</div>
+          <div>✅ Revers+VWAP Z3: 75% WR (6/2) — B-сетап здесь работает.</div>
+          <div>❌ Mid test Z3: 33% (1/2) — пропускать.</div>
+          <div>📐 Риск: <strong>1%</strong>. A/B сетапы. Мало сделок — не форсировать.</div>
+        </div>
+      </div>
+
+      <div class="zbox z4">
+        <div class="ztitle" style="color:var(--blue);">Zone 4–6 — Послеобеденный ORB</div>
+        <div class="ztime">12:00–16:00 UTC−4 · Kyiv 19:00–23:00</div>
+        <div class="g2" style="margin-bottom:10px;">
+          <div class="kpi"><div class="kl">WR оба года</div><div class="kv whi">94%</div><div class="ks">17/1 · 18 сделок</div></div>
+          <div class="kpi"><div class="kl">Статус</div><div class="kv csi">бонус</div><div class="ks">малый объём</div></div>
+        </div>
+        <div style="font-size:12px;line-height:1.9;">
+          <div>✅ WR феноменальный — но всего <strong>18 сделок за два года</strong>. Не делать ставку.</div>
+          <div>📐 Только A+ сетапы: Fake exit→revers или OF entry. Риск <strong>1%</strong>.</div>
+          <div>📐 Не форсировать вход. Сделка должна приходить сама, не искать.</div>
+        </div>
+      </div>
+
+      <div class="sec">Zone 1 — детальная матрица сетапов</div>
+      <div class="ee-grid">
+        <div class="ee take"><div class="ee-top"><div class="ee-setup" style="color:var(--green);">Fake exit→revers</div><div class="ee-wr cgr">76.5%</div></div><div class="ee-sub">ORR/OD · Fake+revers / FVG / Swip<br>13/4 · 2025 ✅ разрешён</div></div>
+        <div class="ee take"><div class="ee-top"><div class="ee-setup" style="color:var(--green);">OF entry + VWAP</div><div class="ee-wr cgr">81.8%</div></div><div class="ee-sub">Чистый OF + подтверждение VWAP<br>9/2 · 2025 ✅ разрешён в Z1</div></div>
+        <div class="ee take"><div class="ee-top"><div class="ee-setup" style="color:var(--green);">Low IB test (2026)</div><div class="ee-wr cgr">71.4%</div></div><div class="ee-sub">Только с OF или Confirm<br>5/2 · 2026 ✅ с фильтром</div></div>
+        <div class="ee meh"><div class="ee-top"><div class="ee-setup" style="color:var(--orange);">Mid test</div><div class="ee-wr cor">~48%</div></div><div class="ee-sub">FVG + чистая реакция + FTA&gt;1.5R<br>14/15 · ⚖️ осторожно</div></div>
+        <div class="ee stop"><div class="ee-top"><div class="ee-setup" style="color:var(--red);">High test ❌</div><div class="ee-wr crd">39.4%</div></div><div class="ee-sub">ЗАПРЕТ в Zone 1<br>13/20 · главный убыток</div></div>
+        <div class="ee stop"><div class="ee-top"><div class="ee-setup" style="color:var(--red);">OTD (любой) ❌</div><div class="ee-wr crd">49.2%</div></div><div class="ee-sub">ЗАПРЕТ · coinflip<br>31/32 · лишние стопы</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Свод по зонам — 2025 + 2026 (Янв–Апр)</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Zone</th><th>Время Kyiv</th><th>2025 (T/S · WR · R)</th><th>2026 (T/S · WR · R)</th><th>Общий WR</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr class="rr"><td><strong>1 Zone</strong></td><td>16:35–17:00</td><td>50/38 · 56.82% · +56.35R</td><td>20/18 · 52.63% · +22R</td><td class="wmi">55.56%</td><td><span class="br">фильтр</span></td></tr>
+        <tr class="rg"><td><strong>2 Zone</strong></td><td>17:00–18:00</td><td>67/28 · 70.53% · +104.6R</td><td>31/9 · 77.5% · +54R</td><td class="whi">72.59%</td><td><span class="bg">🏆 #1</span></td></tr>
+        <tr class="rg"><td><strong>3 Zone</strong></td><td>18:00–19:00</td><td>22/7 · 75.86% · +35R</td><td>6/1 · 85.71% · +11R</td><td class="whi">77.78%</td><td><span class="bt">бонус</span></td></tr>
+        <tr class="rg"><td><strong>4 Zone</strong></td><td>19:00–20:00</td><td>6/1 · 85.71% · +12R</td><td>3/0 · 100% · +6R</td><td class="whi">90%</td><td><span class="bb">малый объём</span></td></tr>
+        <tr class="rg"><td><strong>5–6 Zone</strong></td><td>20:00–23:00</td><td>6/0 · 100% · +12R</td><td>2/0 · 100% · +5R</td><td class="whi">100%</td><td><span class="bb">редко</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ ДНИ / МЕСЯЦ ═══ -->
+<div class="pane" id="pane-calendar">
+
+  <div class="sec">Оптимизация по дням недели</div>
+  <div class="day-grid">
+    <div class="dcard best">
+      <div class="dname">🏆 Вторник</div>
+      <div class="dstat">2025: 47 сд · <span class="whi">74.47%</span> · +54.5R<br>2026: 18 сд · <span class="whi">66.67%</span> · +18R</div>
+      <div class="drule">✅ Лучший день 2025 года<br>✅ Общий WR 72.31% (65 сд)<br>✅ Все A/B сетапы Zone 1–3<br>📌 Риск: 1% стандарт</div>
+    </div>
+    <div class="dcard good">
+      <div class="dname">🥈 Понедельник</div>
+      <div class="dstat">2025: 46 сд · <span class="whi">71.74%</span> · +52R<br>2026: 19 сд · <span class="whi">68.42%</span> · +20R</div>
+      <div class="drule">✅ Стабильный — общий 70.77%<br>✅ Все A/B сетапы Zone 2 приоритет<br>⚠️ Гэп выходных<br>✅ Риск: 1%</div>
+    </div>
+    <div class="dcard good">
+      <div class="dname">Четверг</div>
+      <div class="dstat">2025: 49 сд · <span class="whi">67.35%</span> · +49R<br>2026: 19 сд · <span class="wmi">63.16%</span> · +18R</div>
+      <div class="drule">✅ Общий WR 66.18%<br>⚠️ Claims / NFP / CPI — фильтр<br>✅ Все A/B при чистом фоне<br>📐 Риск: 1%</div>
+    </div>
+    <div class="dcard mid">
+      <div class="dname">⚡ Пятница</div>
+      <div class="dstat">2025: 37 сд · <span class="wmi">56.76%</span> · +26.25R<br>2026: 17 сд · <span class="whi">82.35%</span> · +26R</div>
+      <div class="drule">⚡ Пересмотрена! 2025 слабая (B/C+Z1). 2026 = 82.35% (14/3)<br>✅ Только A: Fake revers + OF<br>✅ Zone 2 (не Z1 в пт)<br>📐 Риск: 0.75%</div>
+    </div>
+    <div class="dcard mid">
+      <div class="dname">⚠️ Среда</div>
+      <div class="dstat">2025: 46 сд · <span class="wmi">63.04%</span> · +38.2R<br>2026: 17 сд · <span class="wmi">64.71%</span> · +16R</div>
+      <div class="drule">⚠️ Самый слабый день — общий 63.49%<br>⚠️ Часто FOMC — проверять<br>📐 Только A-сетапы Zone 2+<br>📐 Риск: 0.75%. Не Zone 1.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="sec">Таблица: Риск и правила по дням</div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>День</th><th>WR'25</th><th>WR'26</th><th>Риск</th><th>Зоны</th><th>Сетапы</th><th>Ограничения</th></tr></thead>
+          <tbody>
+            <tr class="ro"><td>🏆 Вт</td><td class="whi">74.47%</td><td class="whi">66.67%</td><td>1%</td><td>1–4</td><td>Все A/B</td><td>Нет</td></tr>
+            <tr class="rg"><td>Пн</td><td class="whi">71.74%</td><td class="whi">68.42%</td><td>1%</td><td>2 прио.</td><td>Все A/B</td><td>Гэп после вых.</td></tr>
+            <tr class="rg"><td>Чт</td><td class="whi">67.35%</td><td class="wmi">63.16%</td><td>1%</td><td>2 прио.</td><td>A/B</td><td>Claims/NFP/CPI</td></tr>
+            <tr class="rw"><td>Пт ⚡</td><td class="wmi">56.76%</td><td class="whi">82.35%</td><td>0.75%</td><td>2 только</td><td>Только A</td><td>Fake+OF только</td></tr>
+            <tr class="rw"><td>⚠️ Ср</td><td class="wmi">63.04%</td><td class="wmi">64.71%</td><td>0.75%</td><td>2+ только</td><td>Только A</td><td>FOMC проверить</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cl or"><div class="cl-t">⚡ Пятница — новый статус</div>В 2025 пятница слабая (56.76%) из-за B/C сетапов и Zone 1 входов. В 2026 с A+ фильтром (только Fake revers + OF, Zone 2) = 82.35% (14/3). Вывод: не убирать, а фильтровать жёстко.</div>
+    </div>
+    <div>
+      <div class="sec">Месяцы 2025 (полный год)</div>
+      <div class="mgrid">
+        <div class="mcard str"><div class="mname">Январь</div><div class="mwr cgr">73.91%</div><div class="mq">Q1 · 23 сд</div></div>
+        <div class="mcard str"><div class="mname">Февраль</div><div class="mwr cgr">76.47%</div><div class="mq">Q1 · 17 сд</div></div>
+        <div class="mcard str"><div class="mname">Март</div><div class="mwr cgr">80.00%</div><div class="mq">Q1 · 15 сд 🏆</div></div>
+        <div class="mcard str"><div class="mname">Апрель</div><div class="mwr cgr">70.83%</div><div class="mq">Q2 · 24 сд</div></div>
+        <div class="mcard str"><div class="mname">Май</div><div class="mwr cgr">72.22%</div><div class="mq">Q2 · 18 сд</div></div>
+        <div class="mcard mid"><div class="mname">Июнь</div><div class="mwr cor">57.14%</div><div class="mq">Q2 · 14 сд ⚠️</div></div>
+        <div class="mcard str"><div class="mname">Июль</div><div class="mwr cgr">73.68%</div><div class="mq">Q3 · 19 сд</div></div>
+        <div class="mcard str"><div class="mname">Август</div><div class="mwr cgr">73.68%</div><div class="mq">Q3 · 19 сд</div></div>
+        <div class="mcard mid"><div class="mname">Сентябрь</div><div class="mwr cor">61.11%</div><div class="mq">Q3 · 18 сд</div></div>
+        <div class="mcard mid"><div class="mname">Октябрь</div><div class="mwr cor">60.00%</div><div class="mq">Q4 · 25 сд ⚠️</div></div>
+        <div class="mcard wk"><div class="mname">Ноябрь</div><div class="mwr crd">56.25%</div><div class="mq">Q4 · 16 сд ⛔</div></div>
+        <div class="mcard wk"><div class="mname">Декабрь</div><div class="mwr crd">47.06%</div><div class="mq">Q4 · 17 сд ⛔</div></div>
+      </div>
+      <div class="sec">Месяцы 2026 (Янв–Апр)</div>
+      <div class="mgrid">
+        <div class="mcard mid"><div class="mname">Январь</div><div class="mwr cor">65.00%</div><div class="mq">20 сд · +19R</div></div>
+        <div class="mcard str"><div class="mname">Февраль</div><div class="mwr cgr">78.95%</div><div class="mq">19 сд · +27R 🏆</div></div>
+        <div class="mcard str"><div class="mname">Март</div><div class="mwr cgr">70.83%</div><div class="mq">24 сд · +28R</div></div>
+        <div class="mcard mid"><div class="mname">Апрель</div><div class="mwr cor">62.96%</div><div class="mq">27 сд · +24R ⚠️</div></div>
+      </div>
+      <div class="g2" style="margin-top:8px;">
+        <div class="kpi"><div class="kl">Q1 средний WR</div><div class="kv cgr">75–77%</div><div class="ks">сильнейший отрезок</div></div>
+        <div class="kpi"><div class="kl">Q4 средний WR</div><div class="kv crd">54.4%</div><div class="ks">особый режим обязателен</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Недели внутри месяца</div>
+  <div class="week-grid">
+    <div class="wband w1">
+      <div class="wnum">1</div>
+      <div class="wdesc">Нед. 1 · 1–7</div>
+      <div class="wsub">Институциональный старт квартала. Сильный импульс. Лучшая выборка.</div>
+      <div class="wrisk cgr">Риск 1%</div>
+    </div>
+    <div class="wband w2">
+      <div class="wnum">2</div>
+      <div class="wdesc">Нед. 2 · 8–14</div>
+      <div class="wsub">Продолжение. Хорошая волатильность. A/B сетапы без ограничений.</div>
+      <div class="wrisk cgr">Риск 1%</div>
+    </div>
+    <div class="wband w3">
+      <div class="wnum">3</div>
+      <div class="wdesc">⚠️ Нед. 3 · 15–21</div>
+      <div class="wsub">Среднемесячный откат/консолидация. Больше ложных пробоев IB. Осторожнее.</div>
+      <div class="wrisk cor">Риск 0.75%</div>
+    </div>
+    <div class="wband w4">
+      <div class="wnum">4</div>
+      <div class="wdesc">⚠️ Нед. 4 · 22–28</div>
+      <div class="wsub">Закрытие месяца. Тонкий рынок. Фиксация позиций институционалами.</div>
+      <div class="wrisk cor">Риск 0.5–0.75%</div>
+    </div>
+    <div class="wband we">
+      <div class="wnum">EOM</div>
+      <div class="wdesc">⛔ 29–31</div>
+      <div class="wsub">Месячное закрытие. Sweep + манипуляция. По возможности не торговать.</div>
+      <div class="wrisk crd">Риск 0.5%</div>
+    </div>
+  </div>
+  <div class="cl rd"><div class="cl-t">Q4 + Нед. 3-4 = особый режим</div>В Q4 (Окт-Дек) на неделях 3-4: риск 0.5%, только A+ (Fake exit revers + OF entry), исключительно Zone 2. Декабрь нед. 4 = не торговать. Это даст меньше убытков чем попытка "выбить" слабый рынок.</div>
+</div>
+
+<!-- ═══ СЕТАПЫ ═══ -->
+<div class="pane" id="pane-setups">
+  <div class="g2">
+    <div>
+      <div class="sec">Иерархия сетапов A+ / A / B / B− / C</div>
+
+      <div class="srow sa">
+        <div class="sicon">🥇</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--green);">A+ · OF entry (с VWAP)</div>
+          <div class="sstats"><span>2025: 39 сд · <strong class="whi">76.92%</strong> · +49.6R · avgRR 3.22</span><span>2026: 19 сд · <strong class="whi">84.21%</strong> · +30R · avgRR 3.09</span></div>
+          <div class="srule">✅ Лучший сетап по обоим годам (общий 79.31%, 46/12). Zone 2 в 2026 = 100% WR (9/0).<br>✅ Zone 1 разрешён при чистом OF + VWAP (81.82%, 9/2 в 2025).<br>✅ Топ триггеры: FVG, Test VWAP STD, Confirm, Swip.</div>
+        </div>
+      </div>
+
+      <div class="srow sa">
+        <div class="sicon">🥇</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--green);">A+ · Fake exit → revers</div>
+          <div class="sstats"><span>2025: 71 сд · <strong class="whi">78.87%</strong> · +93.5R · avgRR 2.93</span><span>2026: 25 сд · <strong class="whi">72.00%</strong> · +30R · avgRR 3.61</span></div>
+          <div class="srule">✅ Стабильный топ-сетап оба года (общий 77.08%, 74/22).<br>✅ Лучшие связки: Going out IB Low (91.67%), Swip (88.24%), Fake+revers (83.33%).<br>✅ Zone 1 разрешён (76.47%). Zone 2 = 70–74%. Zone 3 = 83.33%.</div>
+        </div>
+      </div>
+
+      <div class="srow sa">
+        <div class="sicon">🥈</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--teal);">A · ORR модель</div>
+          <div class="sstats"><span>2025: 72 сд · <strong class="whi">80.56%</strong> · +100.5R</span><span>2026: 26 сд · <strong class="whi">80.77%</strong> · +38R</span></div>
+          <div class="srule">✅ Лучшая модель оба года (общий 80.61%, 79/19). Применять с A+ сетапами в Zone 2–3.<br>✅ Zone 1 разрешён с OF entry или Fake revers. Без них — только Zone 2+.</div>
+        </div>
+      </div>
+
+      <div class="srow sa">
+        <div class="sicon">🥈</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--teal);">A · OD модель</div>
+          <div class="sstats"><span>2025: 15 сд · <strong class="whi">80.00%</strong> · +19.6R</span><span>2026: 8 сд · <strong class="wmi">62.50%</strong> · +8R</span></div>
+          <div class="srule">✅ Пробой в сторону HTF байеса. Малый объём (общий 73.91%, 17/6).<br>✅ Применять в Zone 1–3 при чётком байесе D1/H4.</div>
+        </div>
+      </div>
+
+      <div class="srow sb">
+        <div class="sicon">🔵</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--blue);">B · Low IB test</div>
+          <div class="sstats"><span>2025: 25 сд · <strong class="wmi">60.00%</strong> · +18.2R</span><span>2026: 13 сд · <strong class="whi">76.92%</strong> · +17R</span></div>
+          <div class="srule">✅ Улучшился в 2026 (76.92%). Zone 2 = 80–100% в обоих годах.<br>✅ Только с OF или Confirm. Без них = C-сетап.<br>⚠️ Zone 1 без OF/Confirm — осторожно (2025 = 55%).</div>
+        </div>
+      </div>
+
+      <div class="srow sb">
+        <div class="sicon">🔵</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--blue);">B · Revers + VWAP</div>
+          <div class="sstats"><span>2025: 19 сд · <strong class="whi">68.42%</strong> · +20R · avgRR 3.19</span><span>2026: —</span></div>
+          <div class="srule">✅ Zone 3 = 75% WR (6/2). ⚠️ Zone 2 = 50% (4/4) — нужен чёткий VWAP.<br>📐 Разрешён Zone 3+. Zone 2 только при подтверждённом VWAP. Zone 1 — нет.</div>
+        </div>
+      </div>
+
+      <div class="srow sb">
+        <div class="sicon">🔵</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--blue);">B · Back to IB (2026 новый)</div>
+          <div class="sstats"><span>2026: 4 сд · <strong class="whi">100%</strong> · +8R · avgRR 4.5</span><span>Мало данных!</span></div>
+          <div class="srule">📊 Только 4 сделки, но чистый результат. Zone 2–3.<br>📐 Ждать 10+ сделок перед расширением. Пока — A+ условия только.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="srow sbm">
+        <div class="sicon">🟡</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--orange);">B− · Mid IB test</div>
+          <div class="sstats"><span>2025: 44 сд · <strong class="wmi">56.82%</strong> · +31R</span><span>2026: 13 сд · <strong class="wmi">53.85%</strong> · +8R</span></div>
+          <div class="srule">⚠️ Нестабильный сетап оба года (общий 56.14%). Zone 2 = 65–75% — допустимо с FVG/OF.<br>❌ Zone 1 = 44–50% (coinflip). Zone 3 = 33%. Оба — пропуск.<br>📐 Только Zone 2 + FVG/OF/Confirm + FTA &gt; 1.5R.</div>
+        </div>
+      </div>
+
+      <div class="srow sc">
+        <div class="sicon">🔴</div>
+        <div class="sbody">
+          <div class="sname" style="color:var(--red);">C · High IB test ❌ — ПРОПУСК</div>
+          <div class="sstats"><span>2025: 27 сд · <strong class="wlo">44.44%</strong> · +7.65R · avgRR 1.78</span><span>2026: 16 сд · <strong class="wlo">43.75%</strong> · +5R</span></div>
+          <div class="srule">❌ По умолчанию ПРОПУСК. Худший сетап оба года (общий 44.19%, 19/24).<br>❌ Zone 1 (2025): 33.33% (6/12). 2026 Zone 1: 46.67% (7/8), Zone 2: 0/1.<br>📐 Допустим крайне редко: ORR/OD + FVG/Swip + RR&gt;2 + нет FTA &lt;2R. Без этого — нет.</div>
+        </div>
+      </div>
+
+      <div class="sec">Топ триггеры — сравнение 2025 и 2026</div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Триггер</th><th>WR 2025</th><th>R 2025</th><th>WR 2026</th><th>R 2026</th><th>Приоритет</th></tr></thead>
+          <tbody>
+            <tr class="rg"><td><strong>Fake + revers</strong></td><td class="whi">81.25%</td><td>+111.5</td><td class="whi">76.92%</td><td>+34</td><td><span class="bg">🏆 #1</span></td></tr>
+            <tr class="rg"><td><strong>Test VWAP STD</strong></td><td class="whi">66.95%</td><td>+115.7</td><td class="whi">76.09%</td><td>+60</td><td><span class="bg">🏆 рост</span></td></tr>
+            <tr class="rg"><td>Return test IB Low</td><td class="whi">74.00%</td><td>+58.2</td><td class="whi">80.00%</td><td>+21</td><td><span class="bg">#2</span></td></tr>
+            <tr class="rg"><td>FVG</td><td class="whi">73.61%</td><td>+87.2</td><td class="whi">73.91%</td><td>+86</td><td><span class="bg">#3</span></td></tr>
+            <tr class="rg"><td>Swip</td><td class="whi">73.33%</td><td>+53</td><td class="wmi">61.54%</td><td>+11</td><td><span class="bb">#4</span></td></tr>
+            <tr class="rg"><td>Confirm</td><td class="whi">71.32%</td><td>+149.8</td><td class="whi">69.39%</td><td>+55</td><td><span class="bb">#4</span></td></tr>
+            <tr class="rg"><td>Going out IB Low</td><td class="whi">70.00%</td><td>+85.2</td><td>—</td><td>—</td><td><span class="bb">#5</span></td></tr>
+            <tr class="rg"><td>Shift</td><td class="whi">69.44%</td><td>+110.5</td><td class="whi">70.73%</td><td>+47</td><td><span class="bb">#5</span></td></tr>
+            <tr class="rw"><td>Return test 0.5 IB</td><td class="wmi">64.81%</td><td>+51</td><td class="whi">69.23%</td><td>+14</td><td><span class="bo">доп.</span></td></tr>
+            <tr class="rw"><td>Return test IB High</td><td class="wmi">55.93%</td><td>+39.65</td><td class="wmi">61.54%</td><td>+11</td><td><span class="bo">доп. · слабый</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec">A+ связка — оптимум по 315 сделкам</div>
+      <div class="card go">
+        <div class="card-title">Идеальный вход по данным 2025+2026</div>
+        <div style="font-size:13px;line-height:2.4;">
+          <div>🎯 Модель: <strong>ORR</strong> или <strong>OD</strong></div>
+          <div>🎯 Зона: <strong>Zone 2</strong> (17:00–18:00 Kyiv)</div>
+          <div>🎯 Сетап: <strong>OF entry</strong> ИЛИ <strong>Fake exit → revers</strong></div>
+          <div>🎯 Триггер: <strong>Test VWAP STD</strong> / FVG / Fake+revers / Swip</div>
+          <div>🎯 Potential RR ≥ 2. FTA &gt; 1.5R. VWAP подтверждает направление.</div>
+          <div>🎯 День: Вт/Пн/Чт, неделя 1–2, Q1–Q2 или Q3 первая половина.</div>
+        </div>
+        <div class="opt" style="margin-top:10px;margin-bottom:0;">
+          <div class="opt-icon">🧮</div>
+          <div class="opt-text">Расчётный WR связки OF+Z2+ORR/OD по данным 2026</div>
+          <div class="opt-wr">84–100%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ЧЕК-ЛИСТ ═══ -->
+<div class="pane" id="pane-check">
+  <div class="g2">
+    <div class="cl-section">
+      <div class="clhdr go">
+        <div style="font-size:22px;">🎯</div>
+        <div class="cltitle" style="color:var(--gold);">ORB 2026 — Чек-лист входа</div>
+        <span class="b bgold" id="ck-badge">0 / 12</span>
+        <button class="rbtn" onclick="resetCL()">Сбросить</button>
+      </div>
+      <div class="sbar"><div class="sfill" id="ck-fill" style="width:0;background:var(--gold)"></div></div>
+      <div class="card go">
+        <ul class="clist" id="ck-cl">
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>D1/H4 байес определён — торгуем строго по нему</strong><div class="csub">ORR = разворот. OD = пробой по байесу. Без байеса — нет входа.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>ORB свеча 09:30–09:35 UTC-4 закрыта. High и Low зафиксированы</strong><div class="csub">Ждать закрытия M5. Входить только после. Не торговать в процессе формирования.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>VWAP определён → направление сделки подтверждено</strong><div class="csub">Шорт под VWAP = 73–82% WR. Long над VWAP вдогонку = слабое звено (56–60%) — ждать ретест.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Модель: ORR или OD (приоритет) / OA (допустима при HTF основании)</strong><div class="csub">OTD в Zone 1 без Fake/FVG/OF = запрет (49% WR). OTD + High test = абс. запрет.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Зона: Zone 2 приоритет / Zone 3 бонус / Zone 1 строгий фильтр</strong><div class="csub">Zone 1 только: Fake revers ИЛИ OF entry. Не High test. Не OTD. Риск 0.5–0.75%.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Сетап A/A+ класса: OF entry ИЛИ Fake exit → revers</strong><div class="csub">В Zone 1 строго только эти два. B-сетапы — Zone 2+, с подтверждением.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Триггер из топ-5: Fake revers / Test VWAP STD / FVG / Return IB Low / Confirm</strong><div class="csub">Нет триггера = нет сделки. Return IB High — только как дополнительный, не основной.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>High test исключён (или: ORR/OD + FVG/Swip + RR≥2 + FTA &gt; 2R)</strong><div class="csub">Zone 1 + High test = WR 33–47%. Худший сетап оба года (44%). По умолчанию запрет.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>FTA ≥ 1.5R от точки входа до первого препятствия</strong><div class="csub">FVG / OB / уровень / 0.5 IB / DO/WO — проверить ДО входа. Ближе 1.5R = пропуск.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Тип стопа выбран до входа. RR ≥ 2:1</strong><div class="csub">0.25IB / Fractal / 0.5IB / Low IB / Height IB. Нельзя сужать стоп под нужный RR.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>День недели / период месяца → риск откалиброван</strong><div class="csub">Ср/Пт = 0.75%. Q4 нед.3-4 = 0.5%. Пн/Вт/Чт нед.1-2 = 1% стандарт.</div></div></li>
+          <li class="ci" onclick="togCL(this)"><div class="chk"></div><div class="ctx"><strong>Нет красных новостей. NFP / FOMC / ФРС / Трамп = торговля стоп</strong><div class="csub">CPI/PPI/Claims → 15 мин пауза после выхода + подтверждение направления.</div></div></li>
+        </ul>
+        <div class="cres" id="ck-res"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cl-section">
+        <div class="clhdr rd">
+          <div style="font-size:22px;">🚫</div>
+          <div class="cltitle" style="color:var(--red);">No-Trade Filter</div>
+          <button class="rbtn" onclick="resetFlt()">Сбросить</button>
+        </div>
+        <div class="card rd">
+          <ul class="clist" id="flt-cl">
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>NFP / FOMC / ФРС / Трамп</strong><div class="csub">Не торговать. Без исключений. До и после.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>Zone 1 + OTD + High test</strong><div class="csub">WR 33–39%. Главный источник убытков обоих бектестов.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>Early enter / Jump in moving train</strong><div class="csub">Главные чел. ошибки: 2025 −35R, 2026 −16R. Ждать триггер Confirm.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>2 стопа подряд сегодня → торговля остановлена</strong><div class="csub">Дневной лимит 2% исчерпан. Открытые → BE. Новых нет.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>Просадка дня 2% достигнута</strong><div class="csub">Стоп. Открытые → BE. Следующий торговый день.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>VWAP не совпадает с направлением сделки</strong><div class="csub">Нет совпадения = нет сделки ни по одному сетапу.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>RR &lt; 2:1 или FTA &lt; 1.5R от входа</strong><div class="csub">Не входить. Не сужать стоп ради улучшения RR.</div></div></li>
+            <li class="ci" onclick="togFlt(this)"><div class="chk ntchk"></div><div class="ctx nttxt"><strong>Q4 + Нед.3-4 + B/C сетап</strong><div class="csub">Только A+ в опасных периодах. B/C = пропуск.</div></div></li>
+          </ul>
+          <div class="cres ok" id="flt-res" style="display:block;">✅ No-trade фильтры чистые — можно искать сетапы</div>
+        </div>
+      </div>
+
+      <div class="sec">Оптимальный дневной план</div>
+      <div class="card tl">
+        <div style="font-size:12px;line-height:2.3;">
+          <div><span style="color:var(--text2);font-family:'Space Mono',monospace;font-size:10px;">13:00–16:30</span> — Проверка новостей. D1/H4 байес. FVG/POI. Где ORB? Где VWAP?</div>
+          <div><span style="color:var(--red);font-family:'Space Mono',monospace;font-size:10px;">16:35–17:00</span> — <strong>Zone 1</strong>. Только Fake revers + OF entry. Риск 0.5–0.75%. Не OTD, не High test.</div>
+          <div><span style="color:var(--green);font-family:'Space Mono',monospace;font-size:10px;">17:00–18:00</span> — <strong>Zone 2 🏆</strong>. Основное окно. 1% риск. Все A/B сетапы. TP 1:2.</div>
+          <div><span style="color:var(--teal);font-family:'Space Mono',monospace;font-size:10px;">18:00–19:00</span> — <strong>Zone 3</strong>. Бонус. A/B без Mid test. BE при FTA.</div>
+          <div><span style="color:var(--blue);font-family:'Space Mono',monospace;font-size:10px;">19:00–23:00</span> — <strong>Zone 4+</strong>. Только A+. Управление открытыми. Таргет = стоп торговли.</div>
+          <div><span style="color:var(--text2);font-family:'Space Mono',monospace;font-size:10px;">После 23:00</span> — Разбор. Запись: сетап, модель, зона, триггер, VWAP, RR, результат, ошибка.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ КАЛЬКУЛЯТОР ═══ -->
+<div class="pane" id="pane-calc">
+  <div class="calc-grid">
+    <div>
+      <div class="sec">Калькулятор позиции XAUUSD</div>
+      <div class="card">
+        <div class="card-title">Расчёт лота и прибыли</div>
+        <div class="cf"><div class="clbl">Размер счёта ($)</div><input class="cinp" type="number" id="c-bal" value="10000" oninput="calc()"></div>
+        <div class="cf">
+          <div class="clbl">Риск (по контексту)</div>
+          <select class="cinp" id="c-risk" onchange="calc()">
+            <option value="1" selected>1% — стандарт (Пн/Вт/Чт, нед.1-2)</option>
+            <option value="0.75">0.75% — Ср/Пт или нед.3</option>
+            <option value="0.5">0.5% — Q4 / нед.4 / EOM / Zone 1</option>
+          </select>
+        </div>
+        <div class="cf"><div class="clbl">Стоп-лосс в пунктах (XAU pip)</div><input class="cinp" type="number" id="c-sl" value="15" oninput="calc()"></div>
+        <div class="cf">
+          <div class="clbl">Тип стопа (справочно)</div>
+          <select class="cinp" id="c-st" onchange="calc()">
+            <option value="1">0.25 IB — тесный, Fake revers</option>
+            <option value="2" selected>Fractal — структурный</option>
+            <option value="3">0.5 IB — стандарт, Zone 2</option>
+            <option value="4">Low/Height IB — широкий, ORR</option>
+          </select>
+        </div>
+        <div class="cf">
+          <div class="clbl">Целевой RR</div>
+          <select class="cinp" id="c-rr" onchange="calc()">
+            <option value="2" selected>1:2 — стандарт (все сетапы)</option>
+            <option value="2.5">1:2.5 — только A+ (ORR+OF+Z2+RR≥2.5)</option>
+          </select>
+        </div>
+        <div style="background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:6px;">
+          <div class="orow"><span style="color:var(--text2);">Риск $</span><span class="oval" id="cr1">—</span></div>
+          <div class="orow"><span style="color:var(--text2);">Размер лота</span><span class="oval" id="cr2">—</span></div>
+          <div class="orow"><span style="color:var(--text2);">Профит при TP</span><span class="oval" id="cr3">—</span></div>
+          <div class="orow"><span style="color:var(--text2);">Профит %</span><span class="oval" id="cr4">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Дневной лимит</div>
+        <div class="cf"><div class="clbl">Использовано риска сегодня (%)</div><input class="cinp" type="number" id="c-used" value="0" step="0.5" oninput="calcDay()"></div>
+        <div style="background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:6px;">
+          <div class="orow"><span style="color:var(--text2);">Использовано</span><span class="oval" id="cd1">—</span></div>
+          <div class="orow"><span style="color:var(--text2);">Остаток (макс 2%)</span><span class="oval" id="cd2">—</span></div>
+          <div class="orow"><span style="color:var(--text2);">Статус</span><span class="oval" id="cd3">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec">Целевые метрики 2026</div>
+      <div class="g2" style="margin-bottom:12px;">
+        <div class="kpi"><div class="kl">Целевой WR</div><div class="kv cgr">70–75%</div><div class="ks">при A+ фильтрации</div></div>
+        <div class="kpi"><div class="kl">Базовый TP</div><div class="kv cgo">1:2</div><div class="ks">+204R (2025) / +96R (2026)</div></div>
+        <div class="kpi"><div class="kl">Max Drawdown</div><div class="kv ctl">2–3R</div><div class="ks">при TP 1:2</div></div>
+        <div class="kpi"><div class="kl">Сделок/месяц</div><div class="kv cbl">18–22</div><div class="ks">качество &gt; объём</div></div>
+      </div>
+
+      <div class="cl go"><div class="cl-t">Главный принцип 2026</div>315 сделок двух журналов показали: убрать High test из Zone 1, убрать OTD из Zone 1 без триггера, устранить Early enter — и WR растёт до 72%+ при просадке 2–4R. Чистые сделки без чел. ошибок = +245.75R (2025) / +107R (2026). Фокус и дисциплина, а не поиск новых сетапов.</div>
+
+      <div class="sec">Справочник по рискам</div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Контекст</th><th>Риск</th><th>Сетапы</th><th>Зоны</th></tr></thead>
+          <tbody>
+            <tr class="rg"><td>Пн/Вт/Чт · нед.1-2 · Q1-Q2</td><td class="whi"><strong>1%</strong></td><td>Все A/B</td><td>1–4</td></tr>
+            <tr class="rg"><td>Пт · нед.1-2 · Q1-Q2</td><td class="whi"><strong>0.75%</strong></td><td>Только A</td><td>2 только</td></tr>
+            <tr class="rw"><td>Ср · любая неделя</td><td class="wmi"><strong>0.75%</strong></td><td>Только A</td><td>2+ только</td></tr>
+            <tr class="rw"><td>Любой день · нед.3</td><td class="wmi"><strong>0.75%</strong></td><td>A, B с фильтром</td><td>2 прио.</td></tr>
+            <tr class="rw"><td>Любой день · нед.4</td><td class="wmi"><strong>0.5–0.75%</strong></td><td>Только A</td><td>2 только</td></tr>
+            <tr class="rr"><td>Q4 (Окт-Дек) · нед.3-4</td><td class="wlo"><strong>0.5%</strong></td><td>A+ только</td><td>2 только</td></tr>
+            <tr class="rr"><td>EOM (29-31) · Q4</td><td class="wlo"><strong>Пропуск</strong></td><td>—</td><td>—</td></tr>
+            <tr class="rg"><td>Zone 1 (любой контекст)</td><td class="whi"><strong>−25%</strong> от базы</td><td>Fake revers / OF</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec">Быстрый справочник связок</div>
+      <div class="card tl">
+        <div style="font-size:12px;line-height:2.2;">
+          <div style="color:var(--green);font-weight:500;margin-bottom:4px;">✅ Брать всегда при наличии</div>
+          <div>• OF entry + Zone 2 (2026: 100% WR, 9/0)</div>
+          <div>• OF entry + Test VWAP STD (2026: 76%)</div>
+          <div>• Fake exit→revers + Going out IB Low (91.67%)</div>
+          <div>• Fake exit→revers + Swip (88.24%)</div>
+          <div>• ORR модель + Zone 2–3 (80.6%)</div>
+          <div style="color:var(--red);font-weight:500;margin-top:10px;margin-bottom:4px;">❌ Не брать никогда</div>
+          <div>• Zone 1 + High test (33–47%)</div>
+          <div>• Zone 1 + OTD без триггера (49%)</div>
+          <div>• High IB test по умолчанию (44%)</div>
+          <div>• Long над VWAP вдогонку без ретеста (56–60%)</div>
+          <div>• Mid test в Zone 1 / Zone 3 (33–50%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /body -->
+
+<script>
+function goPane(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pane-'+id).classList.add('on');
+  btn.classList.add('on');
+  document.querySelector('.main').scrollTop=0;
+}
+function togCL(item){const c=item.querySelector('.chk');c.classList.toggle('on');c.textContent=c.classList.contains('on')?'✓':'';updateCL();}
+function updateCL(){
+  const cl=document.getElementById('ck-cl');
+  const done=cl.querySelectorAll('.chk.on').length;
+  const total=cl.querySelectorAll('.chk').length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('ck-badge').textContent=done+' / '+total;
+  const f=document.getElementById('ck-fill');
+  f.style.width=pct+'%';
+  f.style.background=pct<44?'#e74c3c':pct<78?'#e67e22':'#2ecc71';
+  const r=document.getElementById('ck-res');r.style.display='block';
+  if(pct<55){r.className='cres err';r.textContent='⛔ '+done+'/'+total+' — сделку не открывать.';}
+  else if(pct<85){r.className='cres warn';r.textContent='⚠️ '+done+'/'+total+' — проверьте ключевые пункты.';}
+  else{r.className='cres ok';r.textContent='✅ '+done+'/'+total+' — сетап валиден. Выставляйте ордер.';}
+}
+function resetCL(){
+  document.getElementById('ck-cl').querySelectorAll('.chk').forEach(c=>{c.classList.remove('on');c.textContent='';});
+  document.getElementById('ck-fill').style.width='0';
+  document.getElementById('ck-badge').textContent='0 / 12';
+  document.getElementById('ck-res').style.display='none';
+}
+function togFlt(item){
+  const c=item.querySelector('.chk');c.classList.toggle('on');
+  c.style.background=c.classList.contains('on')?'rgba(231,76,60,.2)':'';
+  c.textContent=c.classList.contains('on')?'✗':'';
+  const any=document.getElementById('flt-cl').querySelectorAll('.chk.on').length>0;
+  const r=document.getElementById('flt-res');r.style.display='block';
+  if(any){r.className='cres err';r.textContent='🚫 Запрет активен! Сделку НЕ открывать.';}
+  else{r.className='cres ok';r.textContent='✅ No-trade фильтры чистые — можно искать сетапы';}
+}
+function resetFlt(){
+  document.getElementById('flt-cl').querySelectorAll('.chk').forEach(c=>{c.classList.remove('on');c.style.background='';c.textContent='';});
+  const r=document.getElementById('flt-res');r.className='cres ok';r.textContent='✅ No-trade фильтры чистые — можно искать сетапы';
+}
+function calc(){
+  const bal=parseFloat(document.getElementById('c-bal').value)||0;
+  const rp=parseFloat(document.getElementById('c-risk').value)||1;
+  const sl=parseFloat(document.getElementById('c-sl').value)||1;
+  const rr=parseFloat(document.getElementById('c-rr').value)||2;
+  const ru=bal*rp/100;
+  const lot=ru/(sl*10*100);
+  const tp=ru*rr;
+  document.getElementById('cr1').textContent='$'+ru.toFixed(2);
+  document.getElementById('cr2').textContent=lot.toFixed(3)+' лотов';
+  document.getElementById('cr3').textContent='$'+tp.toFixed(2);
+  document.getElementById('cr4').textContent=(tp/bal*100).toFixed(2)+'%';
+  calcDay();
+}
+function calcDay(){
+  const bal=parseFloat(document.getElementById('c-bal').value)||0;
+  const us=parseFloat(document.getElementById('c-used').value)||0;
+  const lf=Math.max(0,2-us);
+  document.getElementById('cd1').textContent=us.toFixed(1)+'%';
+  document.getElementById('cd2').textContent=lf.toFixed(1)+'%  ($'+(lf*bal/100).toFixed(0)+')';
+  const s=document.getElementById('cd3');
+  if(us>=2){s.textContent='🛑 СТОП — лимит исчерпан';s.style.color='var(--red)';}
+  else if(us>=1){s.textContent='⚠️ Осторожно — 1 стоп сегодня';s.style.color='var(--orange)';}
+  else{s.textContent='✅ Лимит свободен';s.style.color='var(--green)';}
+}
+calc();
+</script>
+</body>
+</html>
